@@ -19,9 +19,9 @@ const Addsongs = () => {
 
 
   const { title, year, artist } = lists;
-  const onInputChange = e => {
-    setLists({ ...lists, [e.target.name]: e.target.value });
-  };
+const onInputChange = e => {
+  setLists({ [e.target.name]: e.target.value });
+};
 
   const handleCancel = () => {
     setLists('')
@@ -93,7 +93,7 @@ const Addsongs = () => {
           </div>
           <div className="container" style={{ gap: "10px" }}>
             <button style={{ color: "black", width: "100px", marginTop: "10px", textAlign: 'center' }} >Add User</button>
-            <button onClick={handleCancel} style={{ color: "black", width: "100px", textAlign: 'center' }} >Cancel</button>
+            <button type="submit" onClick={handleCancel} style={{ color: "black", width: "100px", textAlign: 'center' }} >Cancel</button>
           </div>
 
         </form>
