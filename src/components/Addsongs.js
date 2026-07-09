@@ -1,10 +1,10 @@
 import React, { useState } from "react";
-// import axios from 'axios'
+import axios from 'axios';
 import { useNavigate } from "react-router-dom";
 import { Nav } from "react-bootstrap";
 
 const Addsongs = () => {
-  const navigate = useNavgate()
+  const navigate = useNavigate()
   const [lists, setLists] = useState({
     title: "",
     year: "",
