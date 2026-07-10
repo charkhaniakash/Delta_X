@@ -21,7 +21,7 @@ const Home = () => {
   
   return (
 
-    <div className='conatainer'>
+    <div className='container'>
       <h4>Top 10 Songs</h4>
       <Table striped bordered hover variant="dark">
 
@@ -36,11 +36,11 @@ const Home = () => {
           </tr>
         </thead>
         {lists.map((item, index) => (
-          <tbody key={index}>
+          <tbody key={item.id}>
             <tr>
               <td>{index + 1}</td>
               <td ><img src={item.img_src} alt="nice" /></td>
-              <td>{item.src}</td>
+              <td>{item.title}</td>
               <td>{item.year}</td>
               <td>{item.artist}</td>
               <td>
