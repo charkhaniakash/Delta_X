@@ -1,10 +1,10 @@
 import React, { useState } from "react";
-// import axios from 'axios'
+import axios from 'axios';
 import { useNavigate } from "react-router-dom";
 import { Nav } from "react-bootstrap";
 
 const Addsongs = () => {
-  const navigate = useNavgate()
+  const navigate = useNavigate()
   const [lists, setLists] = useState({
     title: "",
     year: "",
@@ -20,11 +20,11 @@ const Addsongs = () => {
 
   const { title, year, artist } = lists;
 const onInputChange = e => {
-  setLists({ [e.target.name]: e.target.value });
+  setLists({ ...lists, [e.target.name]: e.target.value });
 };
 
   const handleCancel = () => {
-    setLists('')
+    setLists({ title: "", year: "", artist: "" })
     navigate("/");
   }
   const [isOpen, setIsOpen] = useState(false);
@@ -46,7 +46,7 @@ const onInputChange = e => {
       <div className="w-75 mx-auto shadow p-5">
         <h3 className='col-12 col-sm-6' style={{ color: "#4e4e4c", textAlign: 'left' }}>Add a Songs</h3>
 
-        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+        <div className="d-grid gap-2 d-md-flex justify-content-md-end">
     
           
           <Nav.Link type="button" style={{ backgroundColor: "#c0c0be" }} onClick={togglePopup} className="btn btn-primary me-md-2" href="/addartist">Add artist</Nav.Link>

@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { Row } from "react-bootstrap";
 import Popup from "./Popup";
 
-const Addsongs = () => {
+const Addartist = () => {
   const navigate = useNavigate()
   const [lists, setLists] = useState({
     title: "",
@@ -18,7 +18,7 @@ const Addsongs = () => {
   };
 
   const handleCancel = () => {
-    setLists('')
+    setLists({ title: "", year: "", artist: "" })
     navigate("/addsongs");
   }
 
@@ -72,7 +72,7 @@ const Addsongs = () => {
               </div>
               <div className="form-group">
                 <h4>Bio</h4>
-                <textarea name="artist" value={artist} onChange={e => onInputChange(e)} class="form-control" id="exampleFormControlTextarea4" rows="3"></textarea>
+                <textarea name="artist" value={artist} onChange={e => onInputChange(e)} className="form-control" id="exampleFormControlTextarea4" rows="3"></textarea>
               </div>
 
               <button style={{ color: "black", width: "100px", textAlign: 'center', }} className="lign-items-start" href="/addartist" >Done</button>
@@ -86,7 +86,7 @@ const Addsongs = () => {
   );
 };
 
-export default Addsongs;
+export default Addartist;
 
 
 
